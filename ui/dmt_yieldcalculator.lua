@@ -285,12 +285,13 @@ end
 -- Can the pin be placed on the terrain.
 function CanPlaceOnTerrain(pinType:string, pinKey:string, terrainType:string)
     if pinType == MAP_PIN_TYPES.IMPROVEMENT then
-        -- For ski resort, mountain tunnel, and mountain road right now.
+        local hasRequirement = false;
         for row in GameInfo.Improvement_ValidTerrains() do
             if row.ImprovementType == pinKey then
                 if row.TerrainType == terrainType then return true; end
             end
         end
+        if hasRequirement then return false; end
     elseif pinType == MAP_PIN_TYPES.DISTRICT then
         local hasRequirement = false;
         for row in GameInfo.District_ValidTerrains() do
